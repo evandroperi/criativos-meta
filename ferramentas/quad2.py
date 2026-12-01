@@ -1,0 +1,28 @@
+exec(open('fm1_pac.py').read().replace('feed(); stories(); reels(); quadrado(); print("ok")',''))
+def quad_big(variant):
+    W=H=1080; img=Image.new("RGBA",(W,H),(255,255,255,255)); d=ImageDraw.Draw(img)
+    L=lambda s: ImageFont.truetype(LILITA,s)
+    if variant=="A":
+        # faixa azul com título gigante
+        d.rectangle([0,0,W,300],fill=(0,110,220))
+        d.text((W//2,105),"DA FRASE",font=L(130),fill=(255,255,255),anchor="mm")
+        d.text((W//2,225),"AO TEXTO",font=L(130),fill=YEL,anchor="mm")
+        # zoom no 1º exercício (pinguim + blocos)
+        pg=page(); sc=(W-80)/(0.80*pg.width); z=pg.resize((int(pg.width*sc),int(pg.height*sc)),Image.LANCZOS)
+        x0=int(0.045*z.width); y0=int(0.158*z.height)
+        crop=z.crop((x0,y0,x0+W-80,y0+560)).convert("RGBA")
+        cd=ImageDraw.Draw(crop); hf=ImageFont.truetype(F+"GochiHand-Regular.ttf",64)
+        cd.rectangle([0,0,crop.width,22],fill=(255,255,255,255)); cd.text((300,192),"O pinguim gosta do frio.",font=hf,fill=(20,90,200))
+        shadow_paste(img,crop,(40,340),blur=14,off=(0,8),alpha=60)
+        d=ImageDraw.Draw(img); d.rectangle([40,340,W-41,899],outline=(210,210,216),width=3)
+        d.rectangle([0,930,W,H],fill=YEL)
+        img.alpha_composite(avatar(120),(30,938)); d=ImageDraw.Draw(img)
+        d.text((W//2+70,1005),"200 PÁGINAS EDITÁVEIS",font=L(70),fill=INK,anchor="mm")
+    img.convert("RGB").save(f"{OUT}/FM1_quadrado_1x1_v2.png")
+quad_big("A")
+from PIL import Image as I
+a=I.open(OUT+"/FM1_quadrado_1x1.png"); b=I.open(OUT+"/FM1_quadrado_1x1_v2.png")
+s=I.new("RGB",(1080*2+60+2*(150+40),1080+40),(240,242,245))
+s.paste(a,(20,20)); s.paste(b,(1120,20))
+s.paste(a.resize((150,150)),(2220,40)); s.paste(b.resize((150,150)),(2220,240))
+s.resize((s.width//2,s.height//2)).save("/tmp/q.jpg",quality=88)
