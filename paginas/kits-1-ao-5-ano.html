@@ -644,6 +644,13 @@
 .mkit p{margin:2px 0!important}.mkit a{color:#8f2bd6;font-size:14px}
 .cashback_tag{margin:6px auto 0}
 .kpanel[hidden]{display:none!important}
+.mk{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #e3d4f7;border-radius:16px;padding:12px 14px;margin:10px auto;width:92%;box-shadow:0 2px 8px rgba(143,43,214,.08);text-align:left;box-sizing:border-box}
+.mk img{width:76px;height:76px;border-radius:12px;object-fit:cover;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.mkt{min-width:0}.mkt p{margin:0}
+.mkn{font-weight:700;font-size:18px;color:#333}
+.mkp{font-size:14px;color:#666;margin:2px 0 4px!important}
+.mkt a{display:inline-block;white-space:nowrap;color:#8f2bd6;font-size:14px;font-weight:700;text-decoration:none;background:#f3ecfd;border-radius:20px;padding:4px 10px;margin-top:2px}
+
 .ktabs{grid-template-columns:repeat(5,1fr);justify-items:center;gap:6px}
 .ktab{width:60px;height:60px;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .ktab b{font-size:20px}.ktab span{font-size:11px;margin-top:2px}
@@ -825,7 +832,7 @@
     <div class="kchips"><span class="kchip"><b>5</b> kits</span><span class="kchip"><b>2.102</b> páginas</span><span class="kchip">✔ Códigos da BNCC</span><span class="kchip">✔ 100% editável</span><span class="kchip">✔ Com gabarito</span></div>
     <div class="center_image">
       <p class="section_title center_text">Os <span class="purple">5 kits</span> que vêm no combo</p>
-      <div class="card mkit"><img src="/wp-content/uploads/2021/10/1-480.webp" alt="" loading="lazy" /><p>Kit 1º Ano</p><p>876 páginas · <s>R$ 47,00</s></p><a href="#p1" data-go="1">ver o que vem e a amostra ›</a></div><div class="card mkit"><img src="/wp-content/uploads/2021/10/10-480.webp" alt="" loading="lazy" /><p>Kit 2º Ano</p><p>415 páginas · <s>R$ 47,00</s></p><a href="#p2" data-go="2">ver o que vem e a amostra ›</a></div><div class="card mkit"><img src="/wp-content/uploads/2021/10/12-480.webp" alt="" loading="lazy" /><p>Kit 3º Ano</p><p>372 páginas · <s>R$ 39,70</s></p><a href="#p3" data-go="3">ver o que vem e a amostra ›</a></div><div class="card mkit"><img src="/wp-content/uploads/2021/10/11-480.webp" alt="" loading="lazy" /><p>Kit 4º Ano</p><p>265 páginas · <s>R$ 39,70</s></p><a href="#p4" data-go="4">ver o que vem e a amostra ›</a></div><div class="card mkit"><img src="/wp-content/uploads/2021/10/46-480.webp" alt="" loading="lazy" /><p>Kit 5º Ano</p><p>289 páginas · <s>R$ 39,70</s></p><a href="#p5" data-go="5">ver o que vem e a amostra ›</a></div>
+      <div class="mk"><img src="/wp-content/uploads/2021/10/1-480.webp" alt="Capa do Kit 1º Ano" loading="lazy" /><div class="mkt"><p class="mkn">Kit 1º Ano</p><p class="mkp">876 páginas · <s>R$ 47,00</s></p><a href="#p1" data-go="1">Ver detalhes e amostra ›</a></div></div><div class="mk"><img src="/wp-content/uploads/2021/10/10-480.webp" alt="Capa do Kit 2º Ano" loading="lazy" /><div class="mkt"><p class="mkn">Kit 2º Ano</p><p class="mkp">415 páginas · <s>R$ 47,00</s></p><a href="#p2" data-go="2">Ver detalhes e amostra ›</a></div></div><div class="mk"><img src="/wp-content/uploads/2021/10/12-480.webp" alt="Capa do Kit 3º Ano" loading="lazy" /><div class="mkt"><p class="mkn">Kit 3º Ano</p><p class="mkp">372 páginas · <s>R$ 39,70</s></p><a href="#p3" data-go="3">Ver detalhes e amostra ›</a></div></div><div class="mk"><img src="/wp-content/uploads/2021/10/11-480.webp" alt="Capa do Kit 4º Ano" loading="lazy" /><div class="mkt"><p class="mkn">Kit 4º Ano</p><p class="mkp">265 páginas · <s>R$ 39,70</s></p><a href="#p4" data-go="4">Ver detalhes e amostra ›</a></div></div><div class="mk"><img src="/wp-content/uploads/2021/10/46-480.webp" alt="Capa do Kit 5º Ano" loading="lazy" /><div class="mkt"><p class="mkn">Kit 5º Ano</p><p class="mkp">289 páginas · <s>R$ 39,70</s></p><a href="#p5" data-go="5">Ver detalhes e amostra ›</a></div></div>
     </div>
     <div class="ksave">Separados, os 5 kits custam <s>R$ 213,10</s><br>No Mega Combo você <b>economiza R$ 86,10</b></div>
     <div class="cta_card kcta">
@@ -1026,6 +1033,8 @@
     document.querySelectorAll('.kpanel').forEach(function(p){p.hidden=(p.id!=='p'+id);});
     tabs.forEach(function(t){t.classList.toggle('on',t.dataset.go===id);});
     var p=document.getElementById('p'+id);
+    var LTP={'1':'/oficial/kit-primeiro-ano-d-promocao.html','2':'/oficial/kit-segundo-ano-d-promocao.html','3':'/oficial/kit-terceiro-ano-d-promocao.html','4':'/oficial/kit-quarto-ano-d.html','5':'/oficial/kit-quinto-ano-d.html','todos':'/oficial/megacombo1ao5ano.html'};
+    if(p&&LTP[id]){window.__ltProduct=LTP[id];try{if(window.ltSetProduct)window.ltSetProduct(LTP[id]);}catch(e){}}
     var pk=document.getElementById('kpick');if(pk&&p)pk.textContent=(id==='todos'?'Você está vendo o Mega Combo':'Você está vendo o '+p.dataset.nome)+' · toque em outro ano para trocar';
     if(p&&bar){bar.removeAttribute('data-top');bar.href=p.dataset.ck;bar.textContent='COMPRAR '+p.dataset.nome.toUpperCase()+' · R$ '+p.dataset.preco;}
     
