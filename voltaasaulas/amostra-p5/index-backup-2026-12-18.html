@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amostra Combo Volta às Aulas</title>
+<link rel="preload" as="image" href="p4/01.jpg?v=2">
+<style>
+/* Visualizador de páginas para iframe: ocupa 100% do quadro, página do centro em destaque */
+:root{--sheet:#fff;--ink:#1A2846;--go:#1E9A48;--lb-bg:#0F1828;--lb-ink:#F2F6FB;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);overflow:hidden}
+button{font:inherit;color:inherit}
+.stage{position:relative;height:100%}
+.track{display:flex;align-items:center;gap:var(--gap,12px);height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  padding-inline:var(--pad,10vw);scrollbar-width:none;outline:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 var(--sw,80vw);height:var(--sh,56vw);scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;
+  transform-origin:center;will-change:transform,opacity}
+.sheet{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;height:100%;-webkit-tap-highlight-color:transparent}
+.sheet img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;background:var(--sheet);border-radius:4px;
+  box-shadow:0 1px 2px rgba(26,40,70,.14),0 10px 26px -8px rgba(26,40,70,.32);user-select:none;-webkit-user-drag:none}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;z-index:3;
+  background:var(--sheet);color:var(--ink);box-shadow:0 4px 14px rgba(26,40,70,.25);display:grid;place-items:center;transition:opacity .2s}
+.nav svg{width:20px;height:20px}
+.nav.prev{left:8px}.nav.next{right:8px}
+.nav[disabled]{opacity:0;pointer-events:none}
+.nav:focus-visible,.sheet:focus-visible,.lb button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.lb{position:fixed;inset:0;z-index:10;background:var(--lb-bg);color:var(--lb-ink);display:flex;flex-direction:column}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px}
+.lb-bar span{font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums}
+.lb button{border:0;background:rgba(242,246,251,.14);color:var(--lb-ink);width:42px;height:42px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:0 0 auto}
+.lb button svg{width:20px;height:20px}
+.lb button[disabled]{opacity:.3}
+.lb-view{flex:1;position:relative;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.lb-view.zoomed{cursor:grab}
+.lb-view img{max-width:calc(100% - 16px);max-height:calc(100% - 16px);background:var(--sheet);border-radius:4px;transform-origin:center;transition:transform .25s ease;user-select:none;-webkit-user-drag:none}
+.lb-view.dragging img{transition:none}
+.lb-foot{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px 10px;font-size:.82rem;color:rgba(242,246,251,.72)}
+@media (max-width:480px){.nav{width:36px;height:36px}.nav.prev{left:4px}.nav.next{right:4px}}
+@media (prefers-reduced-motion:reduce){.lb-view img{transition:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="track" id="track" tabindex="0" aria-roledescription="carrossel" aria-label="Páginas da amostra"></div>
+  <button class="nav prev" id="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nav next" id="next" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Página ampliada">
+  <div class="lb-bar">
+    <span id="lbCount"></span>
+    <button id="lbClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="lb-view" id="lbView"><img id="lbImg" alt=""></div>
+  <div class="lb-foot">
+    <button id="lbPrev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="lbTip">Toque na página para ampliar</span>
+    <button id="lbNext" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+
+<script type="46b9d428915c10da0152e11d-text/javascript">
+(function(){
+/* Páginas: [largura, altura] de cada imagem, na ordem do PDF (01.jpg, 02.jpg, ...) */
+const PASTA = "p4/";
+const DIMS = [[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528],[1080,1528]];
+const PAGES = DIMS.map((d, i) => ({ src: PASTA + String(i + 1).padStart(2, "0") + ".jpg?v=2", w: d[0], h: d[1] }));
+
+/* Sinais para o Pixel da Meta da página que contém o iframe (mesmo domínio) */
+const sent = new Set();
+function sinal(nome, dados){
+  if (sent.has(nome)) return; sent.add(nome);
+  for (const w of [window, window.parent]) {
+    try { if (typeof w.fbq === "function") { w.fbq("trackCustom", nome, dados || {}); return; } } catch(e){}
+  }
+}
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const track = document.getElementById("track");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+const N = PAGES.length;
+let sw = 0, gap = 12, cur = -1, touched = false;
+/* Formato da "folha": mediana das proporções das páginas (deitadas ~1.41, em pé ~0.71) */
+const RATIO = (() => { const r = DIMS.map(d => d[0] / d[1]).sort((x, y) => x - y); return r[Math.floor(r.length / 2)] || 1.414; })();
+const seen = new Set();
+
+PAGES.forEach((p, i) => {
+  const fig = document.createElement("div");
+  fig.className = "slide";
+  const b = document.createElement("button");
+  b.className = "sheet"; b.type = "button"; b.setAttribute("aria-label", `Página ${i + 1}`);
+  const img = document.createElement("img");
+  img.width = p.w; img.height = p.h; img.alt = `Página ${i + 1}`; img.decoding = "async"; img.draggable = false;
+  img.dataset.src = p.src;
+  b.appendChild(img);
+  b.addEventListener("click", () => { if (i === cur) goTo(Math.min(N - 1, i + 1)); else goTo(i); });
+  fig.appendChild(b);
+  track.appendChild(fig);
+});
+const slides = [...track.children];
+
+function loadAround(i){
+  for (let k = i - 1; k <= i + 3; k++) {
+    const img = slides[k] && slides[k].querySelector("img[data-src]");
+    if (img) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
+  }
+}
+
+function layout(){
+  const W = track.clientWidth, H = track.clientHeight;
+  /* páginas deitadas: centro menor para as vizinhas aparecerem dos dois lados */
+  const phone = W < 520;
+  const maxW = RATIO >= 1 ? (phone ? 0.78 : 0.6) : (phone ? 0.92 : 0.74);
+  sw = Math.min(W * maxW, (H - (phone ? 6 : 24)) * RATIO);
+  gap = W < 520 ? 10 : 20;
+  track.style.setProperty("--sw", sw + "px");
+  track.style.setProperty("--sh", (sw / RATIO) + "px");
+  track.style.setProperty("--gap", gap + "px");
+  track.style.setProperty("--pad", ((W - sw) / 2) + "px");
+  track.scrollLeft = Math.max(cur, 0) * (sw + gap);
+  fx();
+}
+
+function fx(){
+  const center = track.scrollLeft + track.clientWidth / 2, step = sw + gap;
+  for (const s of slides) {
+    const d = (s.offsetLeft + s.offsetWidth / 2 - center) / step;
+    if (Math.abs(d) > 2.5) { s.style.opacity = "0"; s.style.transform = ""; continue; }
+    const a = Math.max(-1, Math.min(1, d));
+    s.style.opacity = String(1 - Math.abs(a) * 0.35);
+    s.style.transform = reduce ? "" : `perspective(1600px) rotateY(${(-a * 22).toFixed(2)}deg) scale(${(1 - Math.abs(a) * 0.12).toFixed(3)})`;
+  }
+}
+
+function setCurrent(i){
+  if (i === cur) return;
+  cur = i;
+  if (i > 0) touched = true;
+  loadAround(i);
+  prevBtn.disabled = i === 0;
+  nextBtn.disabled = i === N - 1;
+  seen.add(i);
+  if (seen.size >= 10) sinal("AmostraEngajou", { paginas: seen.size });
+  if (i === N - 1) sinal("AmostraChegouAoFim", { paginas: seen.size });
+}
+
+function goTo(i, behavior){
+  i = Math.max(0, Math.min(N - 1, i));
+  track.scrollTo({ left: i * (sw + gap), behavior: behavior || (reduce ? "auto" : "smooth") });
+}
+
+let raf = 0;
+track.addEventListener("scroll", () => {
+  if (raf) return;
+  raf = requestAnimationFrame(() => { raf = 0; fx(); setCurrent(Math.round(track.scrollLeft / (sw + gap))); });
+}, { passive: true });
+["pointerdown", "wheel", "touchstart"].forEach(ev => track.addEventListener(ev, () => { touched = true; }, { passive: true }));
+prevBtn.addEventListener("click", () => goTo(cur - 1));
+nextBtn.addEventListener("click", () => goTo(cur + 1));
+track.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { e.preventDefault(); goTo(cur + 1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); goTo(cur - 1); }
+});
+
+/* Arrastar com o mouse no computador */
+(() => {
+  let down = false, x0 = 0, s0 = 0, moved = false;
+  track.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; moved = false; x0 = e.clientX; s0 = track.scrollLeft; });
+  addEventListener("pointermove", e => {
+    if (!down) return;
+    const dx = e.clientX - x0;
+    if (Math.abs(dx) > 5 && !moved) { moved = true; track.style.scrollSnapType = "none"; }
+    if (moved) track.scrollLeft = s0 - dx;
+  });
+  addEventListener("pointerup", e => {
+    if (!down) return; down = false;
+    if (!moved) return;
+    const dx = e.clientX - x0;
+    track.style.scrollSnapType = "";
+    const base = Math.round(s0 / (sw + gap));
+    goTo(Math.abs(dx) > 40 ? base + (dx < 0 ? 1 : -1) : base);
+  });
+  track.addEventListener("click", e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+})();
+
+/* Empurrãozinho automático mostrando que dá para arrastar */
+if (!reduce && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    setTimeout(() => {
+      if (touched || cur > 0) return;
+      track.scrollTo({ left: sw * 0.22, behavior: "smooth" });
+      setTimeout(() => { if (!touched) goTo(0); }, 520);
+    }, 1000);
+  }, { threshold: 0.6 });
+  io.observe(track);
+}
+
+/* Página ampliada com zoom (tenta tela cheia; se o aparelho não deixar, abre dentro do quadro) */
+const lb = document.getElementById("lb"), lbView = document.getElementById("lbView"), lbImg = document.getElementById("lbImg");
+const lbCount = document.getElementById("lbCount"), lbTip = document.getElementById("lbTip");
+let lbI = 0, z = 1, tx = 0, ty = 0;
+const ZOOM = 2.6;
+function applyZ(){
+  lbImg.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`;
+  lbView.classList.toggle("zoomed", z > 1);
+  lbTip.textContent = z > 1 ? "Arraste para mover · toque para voltar" : "Toque na página para ampliar";
+}
+function clamp(){
+  const r = lbView.getBoundingClientRect();
+  const mx = Math.max(0, (lbImg.offsetWidth * z - r.width) / 2), my = Math.max(0, (lbImg.offsetHeight * z - r.height) / 2);
+  tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty));
+}
+function showLb(i){
+  lbI = Math.max(0, Math.min(N - 1, i));
+  z = 1; tx = 0; ty = 0; applyZ();
+  lbImg.src = PAGES[lbI].src; lbImg.alt = `Página ${lbI + 1}`;
+  lbCount.textContent = `${lbI + 1} de ${N}`;
+  document.getElementById("lbPrev").disabled = lbI === 0;
+  document.getElementById("lbNext").disabled = lbI === N - 1;
+}
+function openLb(i){
+  lb.hidden = false; showLb(i);
+  try { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen).call(el).catch?.(() => {}); } catch(e){}
+  document.getElementById("lbClose").focus();
+  sinal("AmostraAmpliou", { pagina: i + 1 });
+}
+function closeLb(){
+  lb.hidden = true;
+  try { if (document.fullscreenElement) document.exitFullscreen(); else if (document.webkitFullscreenElement) document.webkitExitFullscreen(); } catch(e){}
+  if (lbI !== cur) goTo(lbI, "auto");
+  slides[lbI].querySelector(".sheet").focus({ preventScroll: true });
+}
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && !lb.hidden) { lb.hidden = true; if (lbI !== cur) goTo(lbI, "auto"); } });
+document.getElementById("lbClose").addEventListener("click", closeLb);
+document.getElementById("lbPrev").addEventListener("click", () => showLb(lbI - 1));
+document.getElementById("lbNext").addEventListener("click", () => showLb(lbI + 1));
+document.addEventListener("keydown", e => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowRight") showLb(lbI + 1);
+  if (e.key === "ArrowLeft") showLb(lbI - 1);
+});
+(() => {
+  let down = false, x0 = 0, y0 = 0, tx0 = 0, ty0 = 0, moved = false;
+  lbView.addEventListener("pointerdown", e => { down = true; moved = false; x0 = e.clientX; y0 = e.clientY; tx0 = tx; ty0 = ty; lbView.setPointerCapture(e.pointerId); });
+  lbView.addEventListener("pointermove", e => {
+    if (!down) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    if (!moved && Math.hypot(dx, dy) > 6) { moved = true; lbView.classList.add("dragging"); }
+    if (moved && z > 1) { tx = tx0 + dx; ty = ty0 + dy; clamp(); applyZ(); }
+  });
+  lbView.addEventListener("pointerup", e => {
+    if (!down) return; down = false; lbView.classList.remove("dragging");
+    const dx = e.clientX - x0;
+    if (!moved) {
+      if (z > 1) { z = 1; tx = 0; ty = 0; }
+      else {
+        const r = lbView.getBoundingClientRect();
+        const ox = e.clientX - (r.left + r.width / 2), oy = e.clientY - (r.top + r.height / 2);
+        z = ZOOM; tx = -ox * (z - 1); ty = -oy * (z - 1); clamp();
+      }
+      applyZ();
+    } else if (z === 1 && Math.abs(dx) > 50) showLb(lbI + (dx < 0 ? 1 : -1));
+  });
+  lbView.addEventListener("pointercancel", () => { down = false; lbView.classList.remove("dragging"); });
+})();
+
+new ResizeObserver(layout).observe(track);
+layout();
+setCurrent(0);
+})();
+</script>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="46b9d428915c10da0152e11d-|49" defer></script></body>
+</html>
