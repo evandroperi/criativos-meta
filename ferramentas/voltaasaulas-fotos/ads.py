@@ -81,3 +81,26 @@ if __name__ == '__main__':
     a1(); a2(); a3(); a4()
     ims = [Image.open(f'ads/VAF0{i}.jpg').resize((432, 540)) for i in range(1, 5)]
     s = Image.new('RGB', (1728, 540)); [s.paste(x, (k * 432, 0)) for k, x in enumerate(ims)]; s.save('ads_prev.jpg', quality=80)
+
+def grid4(name, num, lab, circ, numcol, band, sub, order, fys, framebg='white', numsize=200):
+    im = Image.new('RGB', (W, H), framebg)
+    for k, (fn, fy) in enumerate(zip(order, fys)):
+        p = cover(photo(fn), 534, 666, fy); im.paste(p, ((k % 2) * 546, 4 + (k // 2) * 678))
+    d = ImageDraw.Draw(im); cx, cy, r = W // 2, 680, 250
+    d.ellipse([cx - r - 14, cy - r - 14, cx + r + 14, cy + r + 14], fill=framebg)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=circ)
+    d.text((cx, cy - 40), num, font=LIL(numsize), fill=numcol, anchor='mm', stroke_width=6, stroke_fill=DARK)
+    d.text((cx, cy + 105), lab, font=LIL(64 if len(lab) < 10 else 44), fill='white', anchor='mm')
+    d.rounded_rectangle([60, 1150, W - 60, 1310], radius=40, fill=band)
+    d.text((W / 2, 1205), 'COMBO VOLTA ÀS AULAS', font=LIL(74), fill='white', anchor='mm')
+    d.text((W / 2, 1272), sub, font=NUN(40), fill=YEL, anchor='mm')
+    badge(im, 'tl'); im.save('ads/' + name + '.jpg', quality=92)
+
+def variacoes():
+    A, B, C, D = '45985bf9-image.jpg', 'd3bc9734-image.jpg', 'fc814094-image.jpg', '413b43c4-image.jpg'
+    grid4('VAF05', '17', 'MURAIS GIGANTES', PINK, YEL, PINK, '747 páginas · 5 kits · fotos reais', [B, A, D, C], [.2, .1, .2, .3], numsize=230)
+    grid4('VAF06', '5', 'KITS COMPLETOS', GRN, YEL, GRN, '747 páginas · 17 murais gigantes', [C, D, A, B], [.3, .15, .05, .35], numsize=260)
+    grid4('VAF07', '747', 'PÁGINAS', (255, 140, 0), 'white', (230, 110, 0), 'Sua sala pronta antes do 1º dia', [D, B, C, A], [.4, .55, .6, .5], framebg=YEL)
+    grid4('VAF08', 'A4', 'FOLHA COMUM', (30, 90, 220), YEL, (30, 90, 220), 'Imprime, recorta e monta murais gigantes', [A, C, B, D], [.45, .1, .7, .6], framebg=(30, 90, 220), numsize=230)
+    ims = [Image.open(f'ads/VAF0{i}.jpg').resize((432, 540)) for i in range(5, 9)]
+    s = Image.new('RGB', (1728, 540)); [s.paste(x, (k * 432, 0)) for k, x in enumerate(ims)]; s.save('var_prev.jpg', quality=80)
