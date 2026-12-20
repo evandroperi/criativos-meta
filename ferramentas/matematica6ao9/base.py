@@ -152,25 +152,27 @@ def logo_badge(im, pos='tr', m=24, s=118):
     shadow_paste(im, b, (x, y), rad=10, off=(4, 6), alpha=70)
 
 
-def namebar(im, h=210, bg=C['ink'], fg='white', sub=SUB, subc='#D9C6F2', cta_bg=C['yel'], cta_fg=C['ink'], accent=C['orq']):
-    h = 210
-    d = ImageDraw.Draw(im); d.rectangle([0, H - h, W, H], fill=bg)
-    if accent: d.rectangle([0, H - h, W, H - h + 10], fill=accent)
-    y = H - h + 24
-    ctext(d, W / 2, y, NAME, AB(52), fg)
-    ctext(d, W / 2, y + 70, sub, SG(28, 600), subc)
-    pill(d, W / 2, y + 140, 'VER DETALHES  →', AB(28), cta_bg, cta_fg, padx=44, h=58)
+FH = 230          # altura do rodapé
+CB = H - FH - 30  # limite de baixo do conteúdo
 
 
-def footbar(im, y0, bg=C['ink'], fg='white', cta_bg=C['yel'], cta_fg=C['ink'], sub=None, subc='#D9C6F2'):
-    d = ImageDraw.Draw(im); d.rectangle([0, y0, W, H], fill=bg)
-    cy = (y0 + H) / 2
-    if sub:
-        d.text((50, cy - 22), NAME, font=AB(38), fill=fg, anchor='lm')
-        d.text((50, cy + 26), sub, font=SG(26, 600), fill=subc, anchor='lm')
-    else:
-        d.text((50, cy), NAME, font=AB(40), fill=fg, anchor='lm')
-    pill(d, 880, cy, 'VER DETALHES', AB(26), cta_bg, cta_fg, padx=28, h=60)
+def namebar(im, bg=C['ink'], fg='white', sub=SUB, subc='#D9C6F2', cta_bg=C['yel'], cta_fg=C['ink'], accent=C['orq'], **k):
+    d = ImageDraw.Draw(im); y0 = H - FH
+    d.rectangle([0, y0, W, H], fill=bg)
+    if accent: d.rectangle([0, y0, W, y0 + 10], fill=accent)
+    lg = LOGO.copy(); lg.thumbnail((140, 140), Image.LANCZOS)
+    b = Image.new('RGBA', (lg.width + 24, lg.height + 24), (0, 0, 0, 0))
+    ImageDraw.Draw(b).rounded_rectangle([0, 0, b.width - 1, b.height - 1], 24, fill='white'); b.alpha_composite(lg, (12, 12))
+    im.paste(b, (50, y0 + (FH - b.height) // 2 + 4), b)
+    x = 250; d = ImageDraw.Draw(im)
+    d.text((x, y0 + 34), NAME, font=AB(46), fill=fg)
+    d.text((x, y0 + 98), sub, font=SG(26, 600), fill=subc)
+    f = AB(26); w = tw(d, 'VER DETALHES  →', f)
+    d.rounded_rectangle([x, y0 + 146, x + w + 64, y0 + 204], 29, fill=cta_bg)
+    d.text((x + 32, y0 + 175), 'VER DETALHES  →', font=f, fill=cta_fg, anchor='lm')
+
+
+def footbar(im, y0=None, bg=C['ink'], **k): namebar(im, bg=bg, **{a: v for a, v in k.items() if a in ('fg', 'sub', 'subc', 'cta_bg', 'cta_fg')})
 
 
 def cta(im, y, bg=C['yel'], fg=C['ink'], txt='VER DETALHES  →'):
@@ -191,6 +193,6 @@ def check(d, x, y, s=34, col=C['mint'], w=8):
     d.line([(x, y + s * .55), (x + s * .38, y + s * .9), (x + s, y + s * .1)], fill=col, width=w, joint='curve')
 
 
-def save(im, i, pos='tr', logo=True):
+def save(im, i, pos='tr', logo=False):
     if logo: logo_badge(im, pos)
     im.convert('RGB').save(OUT + 'MT%02d.jpg' % i, quality=92)
