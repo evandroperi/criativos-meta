@@ -62,7 +62,7 @@ def wall(t,dim=.5,sp=5):
     for n,P,l in S:quad(fr,n,P,c,l)
     return fr
 def s11(t,T_):
-    fr=wall(t);n=int(536*eo(t/1.1));paste(fr,big(str(n),420,(255,214,10),(36,20,60)),W/2,640,1);paste(fr,big('páginas',150,(255,255,255),(36,20,60)),W/2,890,eo((t-.7)/.3))
+    fr=wall(t);n=round(536*eo(t/1.1));paste(fr,big(str(n),420,(255,214,10),(36,20,60)),W/2,640,1);paste(fr,big('páginas',150,(255,255,255),(36,20,60)),W/2,890,eo((t-.7)/.3))
     if t>2.2:
         fr=scene(Cam((0,-16,56-2*(t-2.2)),(0,-1,0),44,off=(0,-120)),[x for x in [drop('6-124',-9,2,3,t-2.25),drop('6-128',9.5,-1,-3,t-3.05)] if x])
     return fr
@@ -74,7 +74,7 @@ def s14(t,T_):
     fr=np.zeros((H,W,3),np.uint8);cta(fr,t);return fr
 N={'note':1}
 SH=[(0,s1,N),(4.55,s2,N),(11.35,s3,N),(16.25,s4,N),(19.6,s5),(23.45,s6),(26.75,s7),(30.85,s8),(33.45,s9),(37.2,s10),(41.95,s11),(46.75,s12),(51.15,s13,N),(55.05,s14,{'nologo':1})]
-CP=[(0,2.45,'Essa torre *não existe!*'),(2.45,4.55,'Pode olhar *de novo*'),(4.55,6.0,'É só um *desenho*'),(6.0,8.1,'numa *folha de papel*'),(8.1,11.35,'De lado, fica todo *esticado*'),(11.35,13.0,'Mas no *ângulo certo...*',1560),(13.0,14.3,'*olha!*',1560),(14.3,16.25,'Ela fica *em pé!*',1560),(16.25,19.6,'Quem desenha é o aluno do *6º ano*'),(19.6,21.1,'Tem a *coruja*'),(21.1,23.45,'que começa com um *círculo*'),(23.45,24.45,'O *retrato*'),(24.45,26.75,'que começa com um *oval*'),(26.75,28.35,'E a letra de *grafite*'),(28.35,30.85,'que parece *pular do muro!*'),(30.85,33.45,'E Arte *não é só desenho*',1400),(33.45,34.5,'Tem *música*'),(34.5,35.4,'tem *dança*'),(35.4,37.2,'e tem *teatro!*'),(37.2,39.95,'*4 cadernos*, um para cada ano',1420),(39.95,41.95,'do *6º ao 9º*',1420),(44.15,45.2,'com *plano de aula*',1420),(45.2,46.75,'e *gabarito*',1420),(46.75,48.7,'Dá para *imprimir*'),(48.7,51.15,'ou *mudar no PowerPoint*'),(51.15,52.2,'*Professora,*'),(52.2,55.05,'qual vai ser a *primeira* da sua turma?')]
+CP=[(0,2.45,'Essa torre *não existe!*'),(2.45,4.55,'Pode olhar *de novo*'),(4.55,6.0,'É só um *desenho*'),(6.0,8.1,'numa *folha de papel*'),(8.1,11.35,'De lado, fica todo *esticado*'),(11.35,13.0,'Mas no *ângulo certo...*',1560),(13.0,14.3,'*olha!*',1560),(14.3,16.25,'Ela fica *em pé!*',1560),(16.25,19.6,'Quem desenha é o aluno do *6º ano*'),(19.6,21.1,'Tem a *coruja*'),(21.1,23.45,'que começa com um *círculo*'),(23.45,24.45,'O *retrato*'),(24.45,26.75,'que começa com um *oval*'),(26.75,28.35,'E a letra de *grafite*'),(28.35,30.85,'que parece *pular do muro!*'),(30.85,33.45,'E Arte *não é só desenho*',1400),(33.45,34.5,'Tem *música*'),(34.5,35.4,'tem *dança*'),(35.4,37.2,'e tem *teatro!*'),(37.2,39.95,'*4 cadernos,* um para cada ano',1420),(39.95,41.95,'do *6º ao 9º*',1420),(44.15,45.2,'com *plano de aula*',1420),(45.2,46.75,'e *gabarito*',1420),(46.75,48.7,'Dá para *imprimir*'),(48.7,51.15,'ou *mudar no PowerPoint*'),(51.15,52.2,'*Professora,*'),(52.2,55.05,'qual vai ser a *primeira* da sua turma?')]
 DUR=58.6
 if __name__=='__main__':
     if sys.argv[1]=='f':
